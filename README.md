@@ -92,3 +92,16 @@ For the static edition with browser-only storage follow these steps.
 4. Deliver the public URL, ZIP and SUBMISSION-NOTE.md. Keep notes on your actual test results. Do not submit localhost or a local file path.
 
 Vercel deploys the static app plus `api/tutor.mjs`, so AI works after `OPENAI_API_KEY` is added in the Vercel project settings and redeployed. The browser-local exchange data remains separate per browser/device; the included disk-backed Node server is for a small shared demo and does not run as-is on Vercel's serverless file system. Use a host with persistent storage if shared bookings across devices are required.
+
+## Database snapshot
+
+[Member SQL export](database/members.sql) contains the empty SQLite tables and starting exchange. [Demo data](database/demo.json) contains 16 fictional offers and 17 demo bookings with fixed dates. Normal startup creates fresh dates for a new demo database. To reproduce the snapshot separately from any existing data, run these commands from the repository root with SQLite and Node 24 installed.
+
+```sh
+snapshot=$(mktemp -d) || exit 1
+sqlite3 "$snapshot/exchange.json.members.sqlite" < database/members.sql
+cp database/demo.json "$snapshot/exchange.json"
+PORT=4191 DB_FILE="$snapshot/exchange.json" node server.js
+```
+
+Use http://127.0.0.1:4191/ and reset the demo if the dates have passed. Keep actual member files and API keys outside version control.
