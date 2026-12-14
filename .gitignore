@@ -1,0 +1,8 @@
+.env
+.env.local
+.skillswap-exchange.json
+.skillswap-exchange.json.tmp
+node_modules/
+*.sqlite
+*.sqlite-*
+*.members.sqlite*
